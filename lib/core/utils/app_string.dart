@@ -1,4 +1,3 @@
-
 class AppStrings {
   AppStrings._();
   //لانو خاص حطيت منع انشاء
