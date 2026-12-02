@@ -123,6 +123,7 @@ class DatabaseHelper {
     String? where,
     List<dynamic>? whereArgs,
     String? orderBy,
+    int? limit,
   }) async {
     final db = await database;
     return await db.query(
@@ -130,6 +131,7 @@ class DatabaseHelper {
       where: where,
       whereArgs: whereArgs,
       orderBy: orderBy,
+      limit: limit,
     );
   }
 

@@ -14,6 +14,10 @@ class AppStrings {
   // ── Transaction ───────────────────────────────────
   static const transactionAdded = 'تمت إضافة المعاملة بنجاح';
   static const transactionDeleted = 'تم حذف المعاملة بنجاح';
+  static const transactionLoadError = 'فشل في جلب المعاملات';
+  static const transactionAddError = 'فشل في إضافة المعاملة';
+  static const transactionUpdateError = 'فشل في تحديث المعاملة';
+  static const transactionDeleteError = 'فشل في حذف المعاملة';
 
   // ── Budget ────────────────────────────────────────
   static const budgetAdded = 'تمت إضافة الميزانية بنجاح';

@@ -1,6 +1,6 @@
 import 'package:dartz/dartz.dart';
 import 'package:msaref/core/error/failures.dart';
-import 'package:msaref/features/Transaction/domain/entities/transaction_entity.dart';
+import 'package:msaref/features/transaction/domain/entities/transaction_entity.dart';
 
 abstract class TransactionRepository {
   Future<Either<Failure, List<TransactionEntity>>> getTransactions(
