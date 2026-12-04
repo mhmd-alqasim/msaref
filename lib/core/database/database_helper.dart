@@ -35,36 +35,37 @@ class DatabaseHelper {
 
     // ── جدول المحافظ ──
     batch.execute('''
-      CREATE TABLE wallets (
-        id TEXT PRIMARY KEY,
-        name TEXT NOT NULL,
-        balance REAL NOT NULL DEFAULT 0.0,
-        currency TEXT NOT NULL DEFAULT 'USD',
-        created_at INTEGER NOT NULL,
-        updated_at INTEGER NOT NULL
-      )
-    ''');
+    CREATE TABLE IF NOT EXISTS wallets (
+      id TEXT PRIMARY KEY,
+      name TEXT NOT NULL,
+      balance REAL NOT NULL DEFAULT 0.0,
+      currency TEXT NOT NULL DEFAULT 'USD',
+      created_at INTEGER NOT NULL,
+      updated_at INTEGER NOT NULL
+    )
+  ''');
 
     // ── جدول المعاملات ──
     batch.execute('''
-      CREATE TABLE transactions (
-        id TEXT PRIMARY KEY,
-        wallet_id TEXT NOT NULL,
-        amount REAL NOT NULL,
-        type TEXT NOT NULL,
-        category_id INTEGER NOT NULL DEFAULT 0,
-        description TEXT DEFAULT '',
-        date INTEGER NOT NULL,
-        created_at INTEGER NOT NULL,
-        FOREIGN KEY (wallet_id) 
-          REFERENCES wallets(id) 
-          ON DELETE CASCADE
-      )
-    ''');
+    CREATE TABLE IF NOT EXISTS transactions (
+      id TEXT PRIMARY KEY,
+      wallet_id TEXT NOT NULL,
+      category_id TEXT NOT NULL,
+      amount REAL NOT NULL,
+      type TEXT NOT NULL,
+      description TEXT NOT NULL,
+      note TEXT,
+      date INTEGER NOT NULL,
+      created_at INTEGER NOT NULL,
+      FOREIGN KEY (wallet_id) 
+        REFERENCES wallets(id) 
+        ON DELETE CASCADE
+    )
+  ''');
 
     // ── جدول الميزانيات ──
     batch.execute('''
-      CREATE TABLE budgets (
+      CREATE TABLE IF NOT EXISTS budgets (
         id TEXT PRIMARY KEY,
         wallet_id TEXT NOT NULL,
         category_id INTEGER NOT NULL DEFAULT 0,
@@ -81,29 +82,28 @@ class DatabaseHelper {
 
     // ── جدول الأهداف ──
     batch.execute('''
-      CREATE TABLE goals (
-        id TEXT PRIMARY KEY,
-        title TEXT NOT NULL,
-        target_amount REAL NOT NULL,
-        current_amount REAL NOT NULL DEFAULT 0.0,
-        category TEXT DEFAULT '',
-        start_date INTEGER NOT NULL,
-        end_date INTEGER,
-        is_completed INTEGER NOT NULL DEFAULT 0,
-        created_at INTEGER NOT NULL
-      )
-    ''');
+    CREATE TABLE IF NOT EXISTS goals (
+      id TEXT PRIMARY KEY,
+      title TEXT NOT NULL,
+      target_amount REAL NOT NULL,
+      current_amount REAL NOT NULL DEFAULT 0.0,
+      category TEXT DEFAULT '',
+      start_date INTEGER NOT NULL,
+      end_date INTEGER,
+      is_completed INTEGER NOT NULL DEFAULT 0,
+      created_at INTEGER NOT NULL
+    )
+  ''');
     // وهيدا جدول الفئات يلي رح يعملا المستخدم اللعين
     batch.execute('''
-    CREATE TABLE categories (
-    id TEXT PRIMARY KEY,
-    name TEXT NOT NULL,
-    icon INTEGER NOT NULL,
-    color_hex TEXT NOT NULL,
-    is_default INTEGER NOT NULL DEFAULT 0
+    CREATE TABLE IF NOT EXISTS categories (
+      id TEXT PRIMARY KEY,
+      name TEXT NOT NULL,
+      icon INTEGER NOT NULL,
+      color_hex TEXT NOT NULL,
+      is_default INTEGER NOT NULL DEFAULT 0
     )
-    ''');
-
+  ''');
     await batch.commit(noResult: true);
   }
 
