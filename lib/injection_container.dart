@@ -17,6 +17,15 @@ import 'package:msaref/features/onboarding/domain/repositories/onboarding_reposi
 import 'package:msaref/features/onboarding/domain/usecases/check_onboarding_usecase.dart';
 import 'package:msaref/features/onboarding/domain/usecases/complete_onboarding_usecase.dart';
 import 'package:msaref/features/onboarding/presentation/bloc/onboarding_cubit.dart';
+import 'package:msaref/features/transaction/data/datasources/transaction_local_datasource.dart';
+import 'package:msaref/features/transaction/data/datasources/transaction_local_datasource_impl.dart';
+import 'package:msaref/features/transaction/data/repositories/transaction_repository_imp.dart';
+import 'package:msaref/features/transaction/domain/repositories/transaction_repository.dart';
+import 'package:msaref/features/transaction/domain/usecase/add_transaction_usecase.dart';
+import 'package:msaref/features/transaction/domain/usecase/delete_transaction_usecase.dart';
+import 'package:msaref/features/transaction/domain/usecase/get_recent_transactions_usecase.dart';
+import 'package:msaref/features/transaction/domain/usecase/get_transactions_usecase.dart';
+import 'package:msaref/features/transaction/presentaion/bloc/transaction_cubit.dart';
 import 'package:msaref/features/wallet/data/datasources/wallet_local_datasource.dart';
 import 'package:msaref/features/wallet/data/datasources/wallet_local_datasource_impl.dart';
 import 'package:msaref/features/wallet/data/repositories/wallet_repository_imp.dart';
@@ -49,6 +58,7 @@ Future<void> initDependencies() async {
   _initMain();
   _initWallet();
   _initCategory();
+  _initTransaction();
 }
 
 void _initOnboarding() {
@@ -95,6 +105,27 @@ void _initWallet() {
 
 void _initMain() {
   sl.registerFactory(() => MainCubit());
+}
+
+void _initTransaction() {
+  sl.registerLazySingleton<TransactionLocalDataSource>(
+    () => TransactionLocalDataSourceImpl(sl()),
+  );
+  sl.registerLazySingleton<TransactionRepository>(
+    () => TransactionRepositoryImp(sl()),
+  );
+  sl.registerFactory(() => GetTransactionsUseCase(sl()));
+  sl.registerFactory(() => GetRecentTransactionsUseCase(sl()));
+  sl.registerFactory(() => AddTransactionUseCase(sl()));
+  sl.registerFactory(() => DeleteTransactionUseCase(sl()));
+  sl.registerFactory(
+    () => TransactionCubit(
+      getTransactions: sl(),
+      getRecentTransactions: sl(),
+      addTransaction: sl(),
+      deleteTransaction: sl(),
+    ),
+  );
 }
 
 void _initCategory() {
