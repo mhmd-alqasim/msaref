@@ -5,18 +5,35 @@ import 'package:msaref/features/transaction/data/datasources/transaction_local_d
 import 'package:msaref/features/transaction/data/models/transaction_model.dart';
 import 'package:msaref/features/transaction/domain/entities/transaction_entity.dart';
 import 'package:msaref/features/transaction/domain/repositories/transaction_repository.dart';
+import 'package:msaref/features/wallet/data/datasources/wallet_local_datasource.dart';
 
 class TransactionRepositoryImp extends TransactionRepository {
-  final TransactionLocalDataSource data;
-  TransactionRepositoryImp(this.data);
+  final TransactionLocalDataSource dataSource;
+  final WalletLocalDatasource walletData;
+  TransactionRepositoryImp({
+    required this.dataSource,
+    required this.walletData,
+  });
   @override
   Future<Either<Failure, Unit>> addTransaction(
     TransactionEntity transaction,
   ) async {
     try {
+      if (transaction.type == 'expense') {
+        final wallet = await walletData.getWalletById(transaction.walletId);
+        if (wallet == null) {
+          return Left(CacheFailure('المحفظة غير موجودة'));
+        }
+        if (wallet.balance < transaction.amount) {
+          return const Left(
+            ValidationFailure('الرصيد غير كافٍ'), // ← نرجع Failure
+          );
+        }
+      }
       final model = TransactionModel.fromEntity(transaction);
-      await data.addTransaction(model);
-      return Right(unit);
+      await dataSource.addTransaction(model);
+      await _updateWalletBalance(transaction);
+      return const Right(unit);
     } on CacheException catch (e) {
       return Left(CacheFailure(e.message));
     }
@@ -25,7 +42,7 @@ class TransactionRepositoryImp extends TransactionRepository {
   @override
   Future<Either<Failure, Unit>> deleteTransaction(String id) async {
     try {
-      await data.deleteTransaction(id);
+      await dataSource.deleteTransaction(id);
       return Right(unit);
     } on CacheException catch (e) {
       return Left(CacheFailure(e.message));
@@ -37,7 +54,7 @@ class TransactionRepositoryImp extends TransactionRepository {
     String walletId,
   ) async {
     try {
-      final transactions = await data.getRecentTransactions(walletId);
+      final transactions = await dataSource.getRecentTransactions(walletId);
       return Right(transactions);
     } on CacheException catch (e) {
       return Left(CacheFailure(e.message));
@@ -49,10 +66,25 @@ class TransactionRepositoryImp extends TransactionRepository {
     String walletId,
   ) async {
     try {
-      final transactions = await data.getTransactions(walletId);
+      final transactions = await dataSource.getTransactions(walletId);
       return Right(transactions);
     } on CacheException catch (e) {
       return Left(CacheFailure(e.message));
     }
+  }
+
+  Future<void> _updateWalletBalance(TransactionEntity transaction) async {
+    final walletMap = await walletData.getWalletById(transaction.walletId);
+    if (walletMap == null) return;
+    final currentBalance = walletMap.balance;
+
+    final newbalance = transaction.type == 'income'
+        ? currentBalance + transaction.amount
+        : currentBalance - transaction.amount;
+
+    await walletData.updateBalance(
+      walletId: transaction.walletId,
+      newBalance: newbalance,
+    );
   }
 }
