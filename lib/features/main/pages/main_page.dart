@@ -1,9 +1,11 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:msaref/features/budget/budgetpage.dart';
 import 'package:msaref/features/home/presentation/pages/home_page.dart';
 
 import 'package:msaref/features/main/bloc/main_cubit.dart';
 import 'package:msaref/features/main/bloc/main_state.dart';
+import 'package:msaref/features/transaction/presentaion/widget/wallet_selector_bottom_sheet.dart';
 import 'package:msaref/injection_container.dart' as di;
 
 class MainPage extends StatelessWidget {
@@ -12,8 +14,8 @@ class MainPage extends StatelessWidget {
   // الصفحات
   static const List<Widget> _pages = [
     HomePage(),
-    // BudgetPage(),
-    // SizedBox.shrink(), // Add - تفتح كـ modal
+    BudgetPage(),
+    SizedBox.shrink(), // Add - تفتح كـ modal
     // GoalsPage(),
     // StatisticsPage(),
   ];
@@ -98,9 +100,7 @@ class _MainView extends StatelessWidget {
       context: context,
       isScrollControlled: true,
       backgroundColor: Colors.transparent,
-
-      // builder: (_) => const AddTransactionPage(),
-      builder: (_) => Container(),
+      builder: (_) => const WalletSelectorBottomSheet(),
     );
   }
 }

@@ -7,7 +7,7 @@ import 'package:msaref/features/transaction/domain/entities/transaction_entity.d
 import 'package:msaref/features/transaction/domain/repositories/transaction_repository.dart';
 
 class TransactionRepositoryImp extends TransactionRepository {
-  final TransactionLocalDatasource data;
+  final TransactionLocalDataSource data;
   TransactionRepositoryImp(this.data);
   @override
   Future<Either<Failure, Unit>> addTransaction(

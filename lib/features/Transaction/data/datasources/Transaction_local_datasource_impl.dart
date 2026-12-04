@@ -1,14 +1,14 @@
 import 'package:msaref/core/database/database_helper.dart';
 import 'package:msaref/core/error/exceptions.dart';
 import 'package:msaref/core/utils/app_string.dart';
-import 'package:msaref/features/transaction/data/datasources/Transaction_local_datasource.dart';
+import 'package:msaref/features/transaction/data/datasources/transaction_local_datasource.dart';
 import 'package:msaref/features/transaction/data/models/transaction_model.dart';
 
-const String _transacionTable = 'Transactions';
+const String _transacionTable = 'transactions';
 
-class TransactionLocalDatasourceImpl extends TransactionLocalDatasource {
+class TransactionLocalDataSourceImpl extends TransactionLocalDataSource {
   final DatabaseHelper databaseHelper;
-  TransactionLocalDatasourceImpl(this.databaseHelper);
+  TransactionLocalDataSourceImpl(this.databaseHelper);
 
   @override
   Future<void> deleteTransaction(String id) {
@@ -43,10 +43,12 @@ class TransactionLocalDatasourceImpl extends TransactionLocalDatasource {
   }
 
   @override
-  Future<List<TransactionModel>> getTransactions() {
+  Future<List<TransactionModel>> getTransactions(String wallet) {
     try {
       final maps = databaseHelper.query(
         _transacionTable,
+        where: 'wallet_id=?',
+        whereArgs: [wallet],
         orderBy: 'created_at DESC',
       );
 

@@ -1,6 +1,6 @@
 import 'package:msaref/features/transaction/data/models/transaction_model.dart';
 
-abstract class TransactionLocalDatasource {
+abstract class TransactionLocalDataSource {
   Future<List<TransactionModel>> getTransactions(String walletid);
   Future<List<TransactionModel>> getRecentTransactions(String walletid);
 
