@@ -112,7 +112,7 @@ void _initTransaction() {
     () => TransactionLocalDataSourceImpl(sl()),
   );
   sl.registerLazySingleton<TransactionRepository>(
-    () => TransactionRepositoryImp(sl()),
+    () => TransactionRepositoryImp(dataSource: sl(), walletData: sl()),
   );
   sl.registerFactory(() => GetTransactionsUseCase(sl()));
   sl.registerFactory(() => GetRecentTransactionsUseCase(sl()));

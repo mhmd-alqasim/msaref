@@ -58,4 +58,39 @@ class WalletLocalDatasourceImpl extends WalletLocalDatasource {
       throw CacheException(message: 'فشل في تحديث المحفظة: $e');
     }
   }
+
+  @override
+  Future<WalletModel?> getWalletById(String id) async {
+    try {
+      final maps = await databaseHelper.query(
+        _walletsTable,
+        where: 'id = ?',
+        whereArgs: [id],
+      );
+      if (maps.isEmpty) return null;
+      return WalletModel.fromMap(maps.first);
+    } catch (e) {
+      throw CacheException(message: 'فشل في جلب المحفظة');
+    }
+  }
+
+  @override
+  Future<void> updateBalance({
+    required String walletId,
+    required double newBalance,
+  }) async {
+    try {
+      await databaseHelper.update(
+        _walletsTable,
+        {
+          'balance': newBalance,
+          'updated_at': DateTime.now().millisecondsSinceEpoch,
+        },
+        where: 'id = ?',
+        whereArgs: [walletId],
+      );
+    } catch (e) {
+      throw CacheException(message: 'فشل في تحديث رصيد المحفظة');
+    }
+  }
 }

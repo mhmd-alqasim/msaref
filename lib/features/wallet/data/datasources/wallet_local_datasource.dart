@@ -14,4 +14,9 @@ abstract class WalletLocalDatasource {
   Future<void> addWallet(WalletModel wallet);
   Future<void> updateWallet(WalletModel wallet);
   Future<void> deleteWallet(String id);
+  Future<WalletModel?> getWalletById(String id);
+  Future<void> updateBalance({
+    required String walletId,
+    required double newBalance,
+  });
 }
