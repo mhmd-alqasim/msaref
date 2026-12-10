@@ -38,7 +38,7 @@ class _AddTransactionBottomSheetState extends State<AddTransactionBottomSheet> {
     return BlocListener<TransactionCubit, TransactionState>(
       listener: (context, state) {
         if (state is TransactionSuccess) {
-          Navigator.pop(context); // أغلق بعد النجاح
+          Navigator.pop(context, true);
           ScaffoldMessenger.of(context).showSnackBar(
             SnackBar(
               content: Text(state.message),

@@ -1,8 +1,5 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
-import 'package:msaref/features/category/presentation/bloc/category_cubit.dart';
-import 'package:msaref/features/transaction/presentaion/bloc/transaction_cubit.dart';
-import 'package:msaref/features/transaction/presentaion/widget/add_transaction_bottom_sheet.dart';
 import 'package:msaref/features/wallet/domain/entities/wallet_entity.dart';
 import 'package:msaref/features/wallet/presentation/bloc/wallet_cubit.dart';
 import 'package:msaref/features/wallet/presentation/bloc/wallet_state.dart';
@@ -19,7 +16,7 @@ class WalletSelectorBottomSheet extends StatelessWidget {
       create: (_) => di.sl<WalletCubit>()..loadWallets(),
       child: Container(
         decoration: BoxDecoration(
-          color: colorScheme.background,
+          color: colorScheme.surface,
           borderRadius: const BorderRadius.vertical(top: Radius.circular(24)),
         ),
         padding: const EdgeInsets.all(16),
@@ -44,7 +41,7 @@ class WalletSelectorBottomSheet extends StatelessWidget {
               style: TextStyle(
                 fontSize: 18,
                 fontWeight: FontWeight.bold,
-                color: colorScheme.onBackground,
+                color: colorScheme.onSurface,
               ),
             ),
 
@@ -101,10 +98,10 @@ class _WalletItem extends StatelessWidget {
     final colorScheme = Theme.of(context).colorScheme;
 
     return ListTile(
-      onTap: () => _openAddTransaction(context),
+      onTap: () => Navigator.pop(context, wallet),
       shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(12)),
       leading: CircleAvatar(
-        backgroundColor: colorScheme.primary.withOpacity(0.1),
+        backgroundColor: colorScheme.primary.withValues(alpha: 0.1),
         child: Icon(Icons.account_balance_wallet, color: colorScheme.primary),
       ),
       title: Text(
@@ -120,24 +117,7 @@ class _WalletItem extends StatelessWidget {
       trailing: Icon(
         Icons.arrow_forward_ios,
         size: 16,
-        color: colorScheme.onBackground.withOpacity(0.5),
-      ),
-    );
-  }
-
-  void _openAddTransaction(BuildContext context) {
-    Navigator.pop(context);
-
-    showModalBottomSheet(
-      context: context,
-      isScrollControlled: true,
-      backgroundColor: Colors.transparent,
-      builder: (_) => MultiBlocProvider(
-        providers: [
-          BlocProvider(create: (_) => di.sl<TransactionCubit>()),
-          BlocProvider(create: (_) => di.sl<CategoryCubit>()..loadCategory()),
-        ],
-        child: AddTransactionBottomSheet(walletId: wallet.id),
+        color: colorScheme.onSurface.withValues(alpha: 0.5),
       ),
     );
   }

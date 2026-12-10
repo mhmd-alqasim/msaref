@@ -5,17 +5,13 @@ import 'package:msaref/features/wallet/presentation/bloc/wallet_cubit.dart';
 import 'package:msaref/features/wallet/presentation/bloc/wallet_state.dart';
 import 'package:msaref/features/wallet/presentation/widgets/wallet_card.dart';
 import 'package:msaref/core/router/app_router.dart';
-import 'package:msaref/injection_container.dart' as di;
 
 class HomePage extends StatelessWidget {
   const HomePage({super.key});
 
   @override
   Widget build(BuildContext context) {
-    return BlocProvider(
-      create: (_) => di.sl<WalletCubit>()..loadWallets(),
-      child: const _HomeView(),
-    );
+    return const _HomeView();
   }
 }
 
