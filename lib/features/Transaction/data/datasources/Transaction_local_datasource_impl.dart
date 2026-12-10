@@ -24,12 +24,10 @@ class TransactionLocalDataSourceImpl extends TransactionLocalDataSource {
   }
 
   @override
-  Future<List<TransactionModel>> getRecentTransactions(String wallet) {
+  Future<List<TransactionModel>> getRecentTransactions() {
     try {
       final maps = databaseHelper.query(
         _transacionTable,
-        where: 'wallet_id=?',
-        whereArgs: [wallet],
         orderBy: 'created_at DESC',
         limit: 5,
       );

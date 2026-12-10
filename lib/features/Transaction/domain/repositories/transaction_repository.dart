@@ -7,9 +7,7 @@ abstract class TransactionRepository {
     String walletId,
   );
   //مشان نجيب اخر خمس معاملات للHOME
-  Future<Either<Failure, List<TransactionEntity>>> getRecentTransactions(
-    String walletId,
-  );
+  Future<Either<Failure, List<TransactionEntity>>> getRecentTransactions();
 
   Future<Either<Failure, Unit>> addTransaction(TransactionEntity transaction);
   Future<Either<Failure, Unit>> deleteTransaction(String id);

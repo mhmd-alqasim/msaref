@@ -1,4 +1,5 @@
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:msaref/core/usecases/usecase.dart';
 import 'package:msaref/core/utils/app_string.dart';
 import 'package:msaref/features/transaction/domain/entities/transaction_entity.dart';
 import 'package:msaref/features/transaction/domain/usecase/add_transaction_usecase.dart';
@@ -32,7 +33,7 @@ class TransactionCubit extends Cubit<TransactionState> {
   //????????????????????
   Future loadRecentTransaction(String walletid) async {
     emit(TransactionLoading());
-    final result = await _getRecentTransactions(walletid);
+    final result = await _getRecentTransactions(const NoParams());
     result.fold(
       (failure) => emit(TransactionError(errorMessage: failure.message)),
       (transactions) =>

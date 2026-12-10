@@ -5,12 +5,12 @@ import 'package:msaref/features/transaction/domain/entities/transaction_entity.d
 import 'package:msaref/features/transaction/domain/repositories/transaction_repository.dart';
 
 class GetRecentTransactionsUseCase
-    extends UseCase<List<TransactionEntity>, String> {
+    extends UseCase<List<TransactionEntity>, NoParams> {
   final TransactionRepository repository;
   GetRecentTransactionsUseCase(this.repository);
 
   @override
-  Future<Either<Failure, List<TransactionEntity>>> call(String walletId) {
-    return repository.getRecentTransactions(walletId);
+  Future<Either<Failure, List<TransactionEntity>>> call(NoParams params) {
+    return repository.getRecentTransactions();
   }
 }

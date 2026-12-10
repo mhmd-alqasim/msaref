@@ -50,11 +50,10 @@ class TransactionRepositoryImp extends TransactionRepository {
   }
 
   @override
-  Future<Either<Failure, List<TransactionEntity>>> getRecentTransactions(
-    String walletId,
-  ) async {
+  Future<Either<Failure, List<TransactionEntity>>>
+  getRecentTransactions() async {
     try {
-      final transactions = await dataSource.getRecentTransactions(walletId);
+      final transactions = await dataSource.getRecentTransactions();
       return Right(transactions);
     } on CacheException catch (e) {
       return Left(CacheFailure(e.message));
