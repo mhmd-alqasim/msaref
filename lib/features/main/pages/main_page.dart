@@ -30,6 +30,10 @@ class MainPage extends StatelessWidget {
       providers: [
         BlocProvider(create: (_) => di.sl<MainCubit>()),
         BlocProvider(create: (_) => di.sl<WalletCubit>()..loadWallets()),
+        BlocProvider(create: (_) => di.sl<CategoryCubit>()..loadCategory()),
+        BlocProvider(
+          create: (_) => di.sl<TransactionCubit>()..loadRecentTransaction(),
+        ),
       ],
       child: const _MainView(),
     );
@@ -125,6 +129,7 @@ class _MainView extends StatelessWidget {
     );
     if (added == true && context.mounted) {
       context.read<WalletCubit>().loadWallets();
+      context.read<TransactionCubit>().loadRecentTransaction();
     }
   }
 }

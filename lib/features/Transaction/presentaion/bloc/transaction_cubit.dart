@@ -31,7 +31,7 @@ class TransactionCubit extends Cubit<TransactionState> {
   }
 
   //????????????????????
-  Future loadRecentTransaction(String walletid) async {
+  Future loadRecentTransaction() async {
     emit(TransactionLoading());
     final result = await _getRecentTransactions(const NoParams());
     result.fold(

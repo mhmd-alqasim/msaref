@@ -1,5 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:msaref/features/home/presentation/widgets/recent_transactions_section.dart';
+import 'package:msaref/features/transaction/presentaion/bloc/transaction_cubit.dart';
 import 'package:msaref/features/wallet/domain/entities/wallet_entity.dart';
 import 'package:msaref/features/wallet/presentation/bloc/wallet_cubit.dart';
 import 'package:msaref/features/wallet/presentation/bloc/wallet_state.dart';
@@ -78,6 +80,7 @@ class _HomeView extends StatelessWidget {
     return RefreshIndicator(
       onRefresh: () async {
         context.read<WalletCubit>().loadWallets();
+        context.read<TransactionCubit>().loadRecentTransaction();
       },
       child: SingleChildScrollView(
         physics: const AlwaysScrollableScrollPhysics(),
@@ -94,8 +97,7 @@ class _HomeView extends StatelessWidget {
 
             const SizedBox(height: 24),
 
-            // ── آخر المعاملات (قريباً) ─────────────
-            _ComingSoonSection(),
+            RecentTransactionsSection(wallets: state.wallets),
 
             const SizedBox(height: 32),
           ],
