@@ -1,0 +1,17 @@
+import 'package:dartz/dartz.dart';
+import 'package:msaref/core/error/failures.dart';
+import 'package:msaref/core/usecases/usecase.dart';
+import 'package:msaref/features/transaction/domain/entities/transaction_entity.dart';
+import 'package:msaref/features/transaction/domain/repositories/transaction_repository.dart';
+
+class GetAllTransactionsUseCase
+    extends UseCase<List<TransactionEntity>, NoParams> {
+  final TransactionRepository repository;
+
+  GetAllTransactionsUseCase(this.repository);
+
+  @override
+  Future<Either<Failure, List<TransactionEntity>>> call(NoParams params) {
+    return repository.getAllTransactions();
+  }
+}

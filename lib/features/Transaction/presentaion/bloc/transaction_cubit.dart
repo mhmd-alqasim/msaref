@@ -4,6 +4,7 @@ import 'package:msaref/core/utils/app_string.dart';
 import 'package:msaref/features/transaction/domain/entities/transaction_entity.dart';
 import 'package:msaref/features/transaction/domain/usecase/add_transaction_usecase.dart';
 import 'package:msaref/features/transaction/domain/usecase/delete_transaction_usecase.dart';
+import 'package:msaref/features/transaction/domain/usecase/get_all_transactions_usecase.dart';
 import 'package:msaref/features/transaction/domain/usecase/get_recent_transactions_usecase.dart';
 import 'package:msaref/features/transaction/domain/usecase/get_transactions_usecase.dart';
 import 'package:msaref/features/transaction/presentaion/bloc/transaction_state.dart';
@@ -14,23 +15,26 @@ class TransactionCubit extends Cubit<TransactionState> {
   final AddTransactionUseCase _addTransaction;
   final DeleteTransactionUseCase _deleteTransaction;
   final GetRecentTransactionsUseCase _getRecentTransactions;
+  final GetAllTransactionsUseCase _getAllTransactions;
   TransactionCubit({
     required this._getTransactions,
     required this._addTransaction,
     required this._deleteTransaction,
     required this._getRecentTransactions,
-  }) : super(TransactionInitial());
-
+    required this._getAllTransactions,
+  }) : super(const TransactionInitial());
+  //================ load transactions
   Future loadTransaction(String walletid) async {
     emit(TransactionLoading());
     final result = await _getTransactions(walletid);
     result.fold(
       (failure) => emit(TransactionError(errorMessage: failure.message)),
-      (transactions) => emit(TransactionLoaded(transactions: transactions)),
+      (transactions) =>
+          emit(TransactionLoaded(all: transactions, typeFilter: null)),
     );
   }
 
-  //????????????????????
+  //=============== load recent transactions
   Future loadRecentTransaction() async {
     emit(TransactionLoading());
     final result = await _getRecentTransactions(const NoParams());
@@ -41,6 +45,7 @@ class TransactionCubit extends Cubit<TransactionState> {
     );
   }
 
+  //================ add transaction
   Future addTransaction({
     required String walletId,
     required String categoryId,
@@ -66,20 +71,38 @@ class TransactionCubit extends Cubit<TransactionState> {
       (failure) => emit(TransactionError(errorMessage: failure.message)),
       (_) async {
         emit(const TransactionSuccess(message: AppStrings.transactionAdded));
-        await loadTransaction(walletId);
       },
     );
   }
 
-  Future deleteTransaction(String id, String walletId) async {
+  //================ delete transaction
+  Future deleteTransaction(String id) async {
     emit(TransactionLoading());
     final result = await _deleteTransaction(DeleteTransactionParams(id));
     result.fold(
       (failure) => emit(TransactionError(errorMessage: failure.message)),
       (_) async {
         emit(const TransactionSuccess(message: AppStrings.transactionDeleted));
-        await loadTransaction(walletId);
+        await loadAllTransactions();
       },
     );
+  }
+
+  //================ load all transactions
+  Future loadAllTransactions() async {
+    emit(const TransactionLoading());
+    final result = await _getAllTransactions(const NoParams());
+    result.fold(
+      (failure) => emit(TransactionError(errorMessage: failure.message)),
+      (transactions) =>
+          emit(TransactionLoaded(all: transactions, typeFilter: null)),
+    );
+  }
+
+  void filterByType(String? type) {
+    final current = state;
+    if (current is TransactionLoaded) {
+      emit(TransactionLoaded(all: current.all, typeFilter: type));
+    }
   }
 }

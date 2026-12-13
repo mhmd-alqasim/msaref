@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:msaref/core/router/app_router.dart';
 import 'package:msaref/features/category/domain/entities/category_entity.dart';
 import 'package:msaref/features/category/presentation/bloc/category_cubit.dart';
 import 'package:msaref/features/category/presentation/bloc/category_state.dart';
@@ -30,7 +31,7 @@ class RecentTransactionsSection extends StatelessWidget {
               ),
               TextButton(
                 onPressed: () {
-                  // سنربطها بـ TransactionsPage لاحقاً
+                  Navigator.pushNamed(context, AppRouter.transactions);
                 },
                 child: const Text('عرض المزيد'),
               ),

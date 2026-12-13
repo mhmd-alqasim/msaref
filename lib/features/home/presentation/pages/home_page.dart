@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:msaref/core/utils/empty_state.dart';
 import 'package:msaref/features/home/presentation/widgets/recent_transactions_section.dart';
 import 'package:msaref/features/transaction/presentaion/bloc/transaction_cubit.dart';
 import 'package:msaref/features/wallet/domain/entities/wallet_entity.dart';
@@ -100,6 +101,8 @@ class _HomeView extends StatelessWidget {
             RecentTransactionsSection(wallets: state.wallets),
 
             const SizedBox(height: 32),
+            _ComingSoonSection(),
+            const SizedBox(height: 32),
           ],
         ),
       ),
@@ -183,7 +186,11 @@ class _WalletsSection extends StatelessWidget {
 
           // لا توجد محافظ
           if (wallets.isEmpty)
-            _EmptyWallets()
+            EmptyState(
+              title: 'لا توجد محافظ بعد',
+              text: 'الرجاء ادخال محفظة ',
+              icon: Icons.account_balance_wallet_outlined,
+            )
           // قائمة المحافظ
           else
             ListView.builder(
@@ -237,28 +244,28 @@ class _WalletsSection extends StatelessWidget {
   }
 }
 
-// ── Empty Wallets ─────────────────────────────────────
-class _EmptyWallets extends StatelessWidget {
-  @override
-  Widget build(BuildContext context) {
-    return Center(
-      child: Column(
-        children: [
-          Icon(
-            Icons.account_balance_wallet_outlined,
-            size: 64,
-            color: Colors.grey[400],
-          ),
-          const SizedBox(height: 16),
-          Text(
-            'لا توجد محافظ بعد',
-            style: TextStyle(color: Colors.grey[600], fontSize: 16),
-          ),
-        ],
-      ),
-    );
-  }
-}
+// // ── Empty Wallets ─────────────────────────────────────
+// class _EmptyWallets extends StatelessWidget {
+//   @override
+//   Widget build(BuildContext context) {
+//     return Center(
+//       child: Column(
+//         children: [
+//           Icon(
+//             Icons.account_balance_wallet_outlined,
+//             size: 64,
+//             color: Colors.grey[400],
+//           ),
+//           const SizedBox(height: 16),
+//           Text(
+//             'لا توجد محافظ بعد',
+//             style: TextStyle(color: Colors.grey[600], fontSize: 16),
+//           ),
+//         ],
+//       ),
+//     );
+//   }
+// }
 
 // ── Coming Soon ───────────────────────────────────────
 class _ComingSoonSection extends StatelessWidget {
@@ -270,7 +277,7 @@ class _ComingSoonSection extends StatelessWidget {
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
           const Text(
-            'آخر المعاملات',
+            'soon',
             style: TextStyle(fontSize: 18, fontWeight: FontWeight.bold),
           ),
           const SizedBox(height: 12),
@@ -282,7 +289,7 @@ class _ComingSoonSection extends StatelessWidget {
               borderRadius: BorderRadius.circular(12),
             ),
             child: const Text(
-              'قريباً...',
+              'this feature is coming soon!',
               textAlign: TextAlign.center,
               style: TextStyle(color: Colors.grey),
             ),

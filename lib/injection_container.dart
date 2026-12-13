@@ -23,6 +23,7 @@ import 'package:msaref/features/transaction/data/repositories/transaction_reposi
 import 'package:msaref/features/transaction/domain/repositories/transaction_repository.dart';
 import 'package:msaref/features/transaction/domain/usecase/add_transaction_usecase.dart';
 import 'package:msaref/features/transaction/domain/usecase/delete_transaction_usecase.dart';
+import 'package:msaref/features/transaction/domain/usecase/get_all_transactions_usecase.dart';
 import 'package:msaref/features/transaction/domain/usecase/get_recent_transactions_usecase.dart';
 import 'package:msaref/features/transaction/domain/usecase/get_transactions_usecase.dart';
 import 'package:msaref/features/transaction/presentaion/bloc/transaction_cubit.dart';
@@ -116,6 +117,7 @@ void _initTransaction() {
   );
   sl.registerFactory(() => GetTransactionsUseCase(sl()));
   sl.registerFactory(() => GetRecentTransactionsUseCase(sl()));
+  sl.registerFactory(() => GetAllTransactionsUseCase(sl()));
   sl.registerFactory(() => AddTransactionUseCase(sl()));
   sl.registerFactory(() => DeleteTransactionUseCase(sl()));
   sl.registerFactory(
@@ -124,6 +126,7 @@ void _initTransaction() {
       getRecentTransactions: sl(),
       addTransaction: sl(),
       deleteTransaction: sl(),
+      getAllTransactions: sl(),
     ),
   );
 }

@@ -13,8 +13,24 @@ class TransactionLoading extends TransactionState {
 }
 
 class TransactionLoaded extends TransactionState {
-  final List<TransactionEntity> transactions;
-  const TransactionLoaded({required this.transactions});
+  final List<TransactionEntity> all;
+  final String? typeFilter;
+
+  const TransactionLoaded({required this.all, this.typeFilter});
+
+  List<TransactionEntity> get filtered => typeFilter == null
+      ? all
+      : all.where((t) => t.type == typeFilter).toList();
+
+  double get totalIncome => all
+      .where((t) => t.type == 'income')
+      .fold(0.0, (sum, t) => sum + t.amount);
+
+  double get totalExpense => all
+      .where((t) => t.type == 'expense')
+      .fold(0.0, (sum, t) => sum + t.amount);
+
+  double get net => totalIncome - totalExpense;
 }
 
 class TransactionSuccess extends TransactionState {

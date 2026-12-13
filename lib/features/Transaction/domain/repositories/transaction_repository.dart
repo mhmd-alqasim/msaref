@@ -9,6 +9,8 @@ abstract class TransactionRepository {
   //مشان نجيب اخر خمس معاملات للHOME
   Future<Either<Failure, List<TransactionEntity>>> getRecentTransactions();
 
+  Future<Either<Failure, List<TransactionEntity>>> getAllTransactions();
+
   Future<Either<Failure, Unit>> addTransaction(TransactionEntity transaction);
   Future<Either<Failure, Unit>> deleteTransaction(String id);
 }

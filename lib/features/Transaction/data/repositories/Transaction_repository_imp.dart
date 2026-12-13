@@ -42,8 +42,29 @@ class TransactionRepositoryImp extends TransactionRepository {
   @override
   Future<Either<Failure, Unit>> deleteTransaction(String id) async {
     try {
+      // ① اجلب المعاملة قبل حذفها
+      final transaction = await dataSource.getTransactionById(id);
+      if (transaction == null) {
+        return const Left(CacheFailure('المعاملة غير موجودة'));
+      }
+
+      // ② احذفها
       await dataSource.deleteTransaction(id);
-      return Right(unit);
+
+      // ③ اعكس أثرها على الرصيد
+      final wallet = await walletData.getWalletById(transaction.walletId);
+      if (wallet != null) {
+        final newBalance = transaction.type == 'income'
+            ? wallet.balance - transaction.amount
+            : wallet.balance + transaction.amount;
+
+        await walletData.updateBalance(
+          walletId: wallet.id,
+          newBalance: newBalance,
+        );
+      }
+
+      return const Right(unit);
     } on CacheException catch (e) {
       return Left(CacheFailure(e.message));
     }
@@ -66,6 +87,16 @@ class TransactionRepositoryImp extends TransactionRepository {
   ) async {
     try {
       final transactions = await dataSource.getTransactions(walletId);
+      return Right(transactions);
+    } on CacheException catch (e) {
+      return Left(CacheFailure(e.message));
+    }
+  }
+
+  @override
+  Future<Either<Failure, List<TransactionEntity>>> getAllTransactions() async {
+    try {
+      final transactions = await dataSource.getAllTransactions();
       return Right(transactions);
     } on CacheException catch (e) {
       return Left(CacheFailure(e.message));
