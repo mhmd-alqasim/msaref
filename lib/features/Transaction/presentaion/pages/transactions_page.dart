@@ -47,6 +47,7 @@ class _Transactionview extends StatelessWidget {
         ),
       ),
       body: BlocConsumer<TransactionCubit, TransactionState>(
+        buildWhen: (_, s) => s is TransactionLoaded || s is TransactionLoading,
         listener: (context, state) {
           if (state is TransactionSuccess) {
             ScaffoldMessenger.of(context).showSnackBar(
@@ -70,9 +71,6 @@ class _Transactionview extends StatelessWidget {
             return const Center(child: CircularProgressIndicator());
           }
           if (state is TransactionLoaded) {
-            if (state.filtered.isEmpty) {
-              return const Center(child: Text('no transactions found'));
-            }
             return _buildContext(context, state);
           }
 
@@ -133,7 +131,7 @@ class _Transactionview extends StatelessWidget {
       slivers.add(
         SliverList.separated(
           itemCount: entry.value.length,
-          separatorBuilder: (_, __) => const SizedBox(height: 8),
+          separatorBuilder: (_, _) => const SizedBox(height: 8),
           itemBuilder: (context, i) {
             final tx = entry.value[i];
             return DismissibleTransaction(
