@@ -9,6 +9,7 @@ import 'package:msaref/features/transaction/presentaion/bloc/transaction_cubit.d
 import 'package:msaref/features/transaction/presentaion/bloc/transaction_state.dart';
 import 'package:msaref/features/transaction/presentaion/widget/transaction_tile.dart';
 import 'package:msaref/features/wallet/domain/entities/wallet_entity.dart';
+import 'package:msaref/features/wallet/presentation/bloc/wallet_cubit.dart';
 
 class RecentTransactionsSection extends StatelessWidget {
   final List<WalletEntity> wallets;
@@ -30,8 +31,12 @@ class RecentTransactionsSection extends StatelessWidget {
                 style: TextStyle(fontSize: 18, fontWeight: FontWeight.bold),
               ),
               TextButton(
-                onPressed: () {
-                  Navigator.pushNamed(context, AppRouter.transactions);
+                onPressed: () async {
+                  await Navigator.pushNamed(context, AppRouter.transactions);
+                  if (context.mounted) {
+                    context.read<TransactionCubit>().loadRecentTransaction();
+                    context.read<WalletCubit>().loadWallets();
+                  }
                 },
                 child: const Text('عرض المزيد'),
               ),

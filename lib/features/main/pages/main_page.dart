@@ -2,13 +2,10 @@ import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:msaref/features/category/presentation/bloc/category_cubit.dart';
 import 'package:msaref/features/home/presentation/pages/home_page.dart';
-
 import 'package:msaref/features/main/bloc/main_cubit.dart';
 import 'package:msaref/features/main/bloc/main_state.dart';
 import 'package:msaref/features/transaction/presentaion/bloc/transaction_cubit.dart';
-import 'package:msaref/features/transaction/presentaion/widget/add_transaction_bottom_sheet.dart';
-import 'package:msaref/features/transaction/presentaion/widget/wallet_selector_bottom_sheet.dart';
-import 'package:msaref/features/wallet/domain/entities/wallet_entity.dart';
+import 'package:msaref/features/transaction/presentaion/widget/show_add_transaction.dart';
 import 'package:msaref/features/wallet/presentation/bloc/wallet_cubit.dart';
 import 'package:msaref/injection_container.dart' as di;
 
@@ -96,7 +93,13 @@ class _MainView extends StatelessWidget {
           // ── زر الإضافة الوسط ────────────────────
           floatingActionButton: FloatingActionButton(
             backgroundColor: colorScheme.primary,
-            onPressed: () => _showAddTransaction(context),
+            onPressed: () async {
+              final added = await showAddTransaction(context);
+              if (added && context.mounted) {
+                context.read<WalletCubit>().loadWallets();
+                context.read<TransactionCubit>().loadRecentTransaction();
+              }
+            },
             child: const Icon(Icons.add, color: Colors.white),
           ),
           floatingActionButtonLocation:
@@ -104,33 +107,6 @@ class _MainView extends StatelessWidget {
         );
       },
     );
-  }
-
-  void _showAddTransaction(BuildContext context) async {
-    final wallet = await showModalBottomSheet<WalletEntity>(
-      context: context,
-      isScrollControlled: true,
-      backgroundColor: Colors.transparent,
-      builder: (_) => const WalletSelectorBottomSheet(),
-    );
-    if (wallet == null || !context.mounted) return;
-
-    final added = await showModalBottomSheet<bool>(
-      context: context,
-      isScrollControlled: true,
-      backgroundColor: Colors.transparent,
-      builder: (_) => MultiBlocProvider(
-        providers: [
-          BlocProvider(create: (_) => di.sl<TransactionCubit>()),
-          BlocProvider(create: (_) => di.sl<CategoryCubit>()..loadCategory()),
-        ],
-        child: AddTransactionBottomSheet(walletId: wallet.id),
-      ),
-    );
-    if (added == true && context.mounted) {
-      context.read<WalletCubit>().loadWallets();
-      context.read<TransactionCubit>().loadRecentTransaction();
-    }
   }
 }
 

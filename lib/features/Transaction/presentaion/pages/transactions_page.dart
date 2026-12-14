@@ -9,6 +9,7 @@ import 'package:msaref/features/transaction/presentaion/bloc/transaction_cubit.d
 import 'package:msaref/features/transaction/presentaion/bloc/transaction_state.dart';
 import 'package:msaref/features/transaction/presentaion/widget/dismissible_transaction.dart';
 import 'package:msaref/features/transaction/presentaion/widget/filter_bar.dart';
+import 'package:msaref/features/transaction/presentaion/widget/show_add_transaction.dart';
 import 'package:msaref/features/transaction/presentaion/widget/summary_card.dart';
 import 'package:msaref/features/wallet/domain/entities/wallet_entity.dart';
 import 'package:msaref/features/wallet/presentation/bloc/wallet_cubit.dart';
@@ -31,10 +32,16 @@ class _Transactionview extends StatelessWidget {
     final colorScheme = Theme.of(context).colorScheme;
     return Scaffold(
       floatingActionButton: FloatingActionButton(
-        onPressed: () {
-          // context.read<TransactionCubit>().showAddTransactionBottomSheet(context);
+        backgroundColor: colorScheme.primary,
+        child: const Icon(Icons.add, color: Colors.white),
+
+        onPressed: () async {
+          final added = await showAddTransaction(context);
+          if (added && context.mounted) {
+            context.read<WalletCubit>().loadWallets();
+            context.read<TransactionCubit>().loadAllTransactions();
+          }
         },
-        child: const Icon(Icons.add),
       ),
       appBar: AppBar(
         backgroundColor: colorScheme.primary,
