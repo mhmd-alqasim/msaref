@@ -25,7 +25,14 @@ class DatabaseHelper {
     final dbPath = await getDatabasesPath();
     final path = join(dbPath, 'msaref.db');
 
-    return await openDatabase(path, version: 1, onCreate: _createTables);
+    return await openDatabase(
+      path,
+      onConfigure: (db) {
+        db.execute('PRAGMA foreign_keys = ON');
+      },
+      version: 1,
+      onCreate: _createTables,
+    );
   }
 
   Future<void> _createTables(Database db, int version) async {
